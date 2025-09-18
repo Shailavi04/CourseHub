@@ -53,7 +53,7 @@ class batch extends Model
 =======
     public function instructor()
     {
-        return $this->belongsTo(instructor::class);
+        return $this->belongsTo(students_instructor::class);
     }
     public function classrooms()
     {

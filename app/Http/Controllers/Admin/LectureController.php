@@ -7,7 +7,8 @@ use App\Models\batch;
 use App\Models\classroom;
 use App\Models\Lecture;
 use App\Models\Course;
-use App\Models\instructor;
+use App\Models\students_instructor;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -18,19 +19,22 @@ class LectureController extends Controller
     {
         $courses = Course::all();
         $batches = batch::all();
+        $instructors = User::where('role_id', 3)->get();
+
         $lectures = Lecture::with(['course', 'instructor', 'batch', 'classroom'])->paginate(10);
 
 
-        return view('admin.lectures.index', compact('lectures', 'courses', 'batches'));
+        return view('admin.lectures.index', compact('lectures', 'courses', 'batches', 'instructors'));
     }
 
     // Show the form to create a new lecture
     public function create()
     {
         $courses = Course::all();
-        $instructors = instructor::all();
+        $instructors = students_instructor::all();
         $batches = batch::all();
         $classrooms = classroom::all();
+
         return view('admin.lectures.create', compact('courses', 'instructors', 'batches', 'classrooms'));
     }
 
@@ -44,7 +48,7 @@ class LectureController extends Controller
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
             'course_id' => 'required|exists:courses,id',
-            'instructor_id' => 'required|exists:instructors,id',
+            'students_instructor_id' => 'required|exists:users,id',
             'batch_id' => 'required|exists:batches,id',
             'classroom_id' => 'nullable|exists:classrooms,id',
             'date' => 'required|date',
@@ -54,24 +58,25 @@ class LectureController extends Controller
             'link' => 'nullable|url|max:500',
             'recording_link' => 'nullable|url|max:500',
             'attachment_link' => 'nullable|url|max:500',
-            'status' => 'required|in:Scheduled,Completed,Cancelled,Postponed',
-            'visibility' => 'required|in:Public,Private,Restricted',
             'max_participants' => 'nullable|integer',
             'notes' => 'nullable|string',
-            'attendance_required' => 'required|boolean',
             'feedback_link' => 'nullable|url|max:500',
             'duration_minutes' => 'nullable|integer',
-            'timezone' => 'required|string|max:50',
-            'is_recorded' => 'required|boolean',
-            'platform' => 'nullable|in:Google Meet,Zoom,Teams,Webex,Other',
-            'recurrence_rule' => 'nullable|string|max:255',
-            'mode' => 'required|boolean'
         ]);
+
+        // ✅ Set defaults in controller
+        $data['status'] = 1; // Active
+        $data['visibility'] = 'Public';
+        $data['attendance_required'] = $request->input('attendance_required', 0);
+        $data['timezone'] = 'Asia/Kolkata';
+        $data['is_recorded'] = 0; // No
+        $data['mode'] = 1; // Online
 
         Lecture::create($data);
 
         return redirect()->route('admin.lectures.index')->with('success', 'Lecture created successfully.');
     }
+
 
     // Show a single lecture
     public function show(Lecture $lecture)
@@ -156,7 +161,7 @@ class LectureController extends Controller
     public function edit(Lecture $lecture)
     {
         $courses = Course::all();
-        $instructors = instructor::all();
+        $instructors = students_instructor::all();
         $batches = batch::all();
         $classrooms = classroom::all();
 

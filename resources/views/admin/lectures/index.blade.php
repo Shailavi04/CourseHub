@@ -15,7 +15,7 @@
                 </nav>
             </div>
         </div>
-      
+
         <div class="d-flex align-items-center gap-2 flex-wrap">
             <a href="javascript:void(0);" class="btn btn-primary btn-wave d-flex align-items-center gap-2"
                 data-bs-toggle="modal" data-bs-target="#addLectureModal">
@@ -64,12 +64,29 @@
                             <label>Title</label>
                             <input type="text" name="title" class="form-control" required>
                         </div>
+
+
+                        @if(auth()->user()->role_id == 3)
+                        <input type="hidden" name="students_instructor_id" value="{{ auth()->user()->id }}">
+                        @elseif(in_array(auth()->user()->role_id, [1, 2]))
+                        <div class="mb-3">
+                            <label for="students_instructor_id" class="form-label">Instructor</label>
+                            <select name="students_instructor_id" id="students_instructor_id" class="form-control" required>
+                                <option value="">Select Instructor</option>
+                                @foreach($instructors as $instructor)
+                                <option value="{{ $instructor->id }}">{{ $instructor->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        @endif
+
+
                         <div class="col-md-6">
                             <label>Course</label>
                             <select name="course_id" class="form-select" required>
                                 <option value="">-- Select Course --</option>
                                 @foreach ($courses as $course)
-                                <option value="{{ $course->id }}">{{ $course->title }}</option>
+                                <option value="{{ $course->id }}">{{ $course->name}}</option>
                                 @endforeach
                             </select>
                         </div>

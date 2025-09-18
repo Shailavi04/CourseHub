@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('title');
             $table->text('description')->nullable();
             $table->foreignId('course_id')->constrained()->onDelete('cascade');
-            $table->foreignId('instructor_id')->constrained('instructors')->onDelete('cascade');
+            $table->foreignId('students_instructor_id')->constrained('students_instructors')->onDelete('cascade');
             $table->foreignId('batch_id')->constrained()->onDelete('cascade');
             $table->foreignId('classroom_id')->nullable()->constrained()->onDelete('set null');
             $table->foreignId('center_id')->nullable()->constrained()->onDelete('set null');

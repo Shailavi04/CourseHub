@@ -329,12 +329,12 @@
                     <div class="card mb-4">
                         <div class="card-body">
                             <h5 class="subs-title mb-4">Includes</h5>
-                            <p class="mb-3"><img class="me-2" src="{{ asset('assets/img/icons/play.svg') }}" alt="img">11 hours on-demand video</p>
-                            <p class="mb-3"><img class="me-2" src="{{ asset('assets/img/icons/import.svg') }}" alt="img">69 downloadable resources</p>
-                            <p class="mb-3"><img class="me-2" src="{{ asset('assets/img/icons/key.svg') }}" alt="img">Full lifetime access</p>
-                            <p class="mb-3"><img class="me-2" src="{{ asset('assets/img/icons/monitor-mobbile.svg ')}}" alt="img">Access on mobile and TV</p>
-                            <p class="mb-3"><img class="me-2" src="{{ asset('assets/img/icons/cloud-lightning.svg') }}" alt="img">Assignments</p>
-                            <p class="mb-0"><img class="me-2" src="{{ asset('assets/img/icons/teacher.svg') }}" alt="img">Certificate of Completion</p>
+                            <p class="mb-3"><img class="me-2" src="{{ asset('frontend/assets/img/icons/play.svg') }}" alt="img">11 hours on-demand video</p>
+                            <p class="mb-3"><img class="me-2" src="{{ asset('frontend/assets/img/icons/import.svg') }}" alt="img">69 downloadable resources</p>
+                            <p class="mb-3"><img class="me-2" src="{{ asset('frontend/assets/img/icons/key.svg') }}" alt="img">Full lifetime access</p>
+                            <p class="mb-3"><img class="me-2" src="{{ asset('frontend/assets/img/icons/monitor-mobbile.svg ')}}" alt="img">Access on mobile and TV</p>
+                            <p class="mb-3"><img class="me-2" src="{{ asset('frontend/assets/img/icons/cloud-lightning.svg') }}" alt="img">Assignments</p>
+                            <p class="mb-0"><img class="me-2" src="{{ asset('frontend/assets/img/icons/teacher.svg') }}" alt="img">Certificate of Completion</p>
                         </div>
                     </div>
                     <div class="card">
@@ -342,19 +342,19 @@
                             <h5 class="subs-title">Course Features</h5>
                             <ul>
                                 <li>
-                                    <p class="mb-0"><img class="me-2" src="{{ asset('assets/img/icons/people2.svg') }}" alt="img">Enrolled: {{ $course->enrolled }} students</p>
+                                    <p class="mb-0"><img class="me-2" src="{{ asset('frontend/assets/img/icons/people2.svg') }}" alt="img">Enrolled: {{ $course->enrolled }} students</p>
                                 </li>
                                 <li>
-                                    <p class="mb-0"><img class="me-2" src="{{ asset('assets/img/icons/timer-start3.svg') }}" alt="img">Duration: {{ $course->duration }}</p>
+                                    <p class="mb-0"><img class="me-2" src="{{ asset('frontend/assets/img/icons/timer-start3.svg') }}" alt="img">Duration: {{ $course->duration }}</p>
                                 </li>
                                 <li>
-                                    <p class="mb-0"><img class="me-2" src="{{ asset('assets/img/icons/note.svg') }}" alt="img">Chapters: {{ $course->lessons }}</p>
+                                    <p class="mb-0"><img class="me-2" src="{{ asset('frontend/assets/img/icons/note.svg') }}" alt="img">Chapters: {{ $course->lessons }}</p>
                                 </li>
                                 <li>
-                                    <p class="mb-0"><img class="me-2" src="{{ asset('assets/img/icons/play3.svg') }}" alt="img">Video: {{ $course->Video }}</p>
+                                    <p class="mb-0"><img class="me-2" src="{{ asset('frontend/assets/img/icons/play3.svg') }}" alt="img">Video: {{ $course->Video }}</p>
                                 </li>
                                 <li>
-                                    <p class="mb-0"><img class="me-2" src="{{ asset('assets/img/icons/chart.svg') }}" alt="img">Level: {{ $course->Level }}</p>
+                                    <p class="mb-0"><img class="me-2" src="{{ asset('frontend/assets/img/icons/chart.svg') }}" alt="img">Level: {{ $course->Level }}</p>
                                 </li>
                             </ul>
                         </div>
