@@ -12,7 +12,7 @@ class Lecture extends Model
         'title',
         'description',
         'course_id',
-        'instructor_id',
+        'students_instructor_id',
         'batch_id',
         'classroom_id',
         'date',

@@ -330,7 +330,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     Route::prefix('lectures')->name('lectures.')->group(function () {
         Route::get('/', [LectureController::class, 'index'])->name('index');
-        Route::get('/data', [LectureController::class, 'data'])->name('data'); // for DataTables
+        Route::get('/data', [LectureController::class, 'data'])->name('data'); 
         Route::get('/create', [LectureController::class, 'create'])->name('create');
         Route::post('/store', [LectureController::class, 'store'])->name('store');
         Route::get('/{lecture}/edit', [LectureController::class, 'edit'])->name('edit');
