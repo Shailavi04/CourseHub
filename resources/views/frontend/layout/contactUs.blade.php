@@ -211,6 +211,6 @@
 <<<<<<< HEAD
 <script src="https://maps.googleapis.com/maps/api/js?key=your-api-key&callback=initMap" async defer></script>
 =======
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBmPoXd0Wi73kdz3oXwLIIYO-swnnz-zcw&callback=initMap" async defer></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=key&callback=initMap" async defer></script>
 >>>>>>> 8464e592 (Initial commit)
 @endpush
