@@ -12,6 +12,10 @@
         "laravel/sanctum": "^3.2",
         "laravel/tinker": "^2.8",
         "pusher/pusher-php-server": "^7.2",
+<<<<<<< HEAD
+=======
+        "razorpay/razorpay": "^2.9",
+>>>>>>> 8464e592 (Initial commit)
         "spatie/laravel-permission": "^6.21",
         "yajra/laravel-datatables-oracle": "~10.0"
     },

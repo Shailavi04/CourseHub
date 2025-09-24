@@ -3,9 +3,15 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+<<<<<<< HEAD
 use Illuminate\Http\Request;
 use App\Models\Exam;
 use App\Models\Batch;
+=======
+use App\Models\batch;
+use Illuminate\Http\Request;
+use App\Models\Exam;
+>>>>>>> 8464e592 (Initial commit)
 use Illuminate\Support\Facades\DB;
 
 class OnlineExamController extends Controller
@@ -13,7 +19,11 @@ class OnlineExamController extends Controller
     // Display Exam List Page
     public function index()
     {
+<<<<<<< HEAD
         $batches = Batch::all();
+=======
+        $batches = batch::all();
+>>>>>>> 8464e592 (Initial commit)
         return view('admin.exam.index', compact('batches'));
     }
 

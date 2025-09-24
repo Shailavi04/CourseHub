@@ -143,7 +143,11 @@ function createGridClipShape(coordSys, seriesModel, cb) {
       height: rect.height
     }
   });
+<<<<<<< HEAD
   var dim = parallelModel.get('layout') === 'horizontal' ? 'width' : 'height';
+=======
+  var dim = parallelModel.get('frontend.layout') === 'horizontal' ? 'width' : 'height';
+>>>>>>> 8464e592 (Initial commit)
   rectEl.setShape(dim, 0);
   graphic.initProps(rectEl, {
     shape: {

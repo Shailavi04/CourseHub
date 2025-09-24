@@ -8,7 +8,11 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
+<<<<<<< HEAD
 use App\Models\Center;
+=======
+use App\Models\center;
+>>>>>>> 8464e592 (Initial commit)
 
 class User extends Authenticatable
 {
@@ -87,7 +91,11 @@ class User extends Authenticatable
 
     public function centers()
     {
+<<<<<<< HEAD
         return $this->belongsToMany(Center::class, 'center_user', 'user_id', 'center_id');
+=======
+        return $this->belongsToMany(center::class, 'center_user', 'user_id', 'center_id');
+>>>>>>> 8464e592 (Initial commit)
     }
     public function students()
     {

@@ -23,7 +23,11 @@ class annoucement extends Model
      */
     public function classroom()
     {
+<<<<<<< HEAD
         return $this->belongsTo(Classroom::class);
+=======
+        return $this->belongsTo(classroom::class);
+>>>>>>> 8464e592 (Initial commit)
     }
 
     /**

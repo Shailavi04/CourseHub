@@ -3,9 +3,15 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+<<<<<<< HEAD
 use Illuminate\Http\Request;
 use App\Models\StudyMaterial;
 use App\Models\Batch;
+=======
+use App\Models\batch;
+use App\Models\studymaterial;
+use Illuminate\Http\Request;
+>>>>>>> 8464e592 (Initial commit)
 use App\Models\Course;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -20,14 +26,24 @@ class Studymaterialcontroller extends Controller
 
     if ($user->role_id == 1) {
         $courses = Course::all();
+<<<<<<< HEAD
         $batches = Batch::all();
+=======
+        $batches = batch::all();
+>>>>>>> 8464e592 (Initial commit)
     } elseif ($user->role_id == 2) {
         $centerIds = DB::table('center_user')->where('user_id', $user->id)->pluck('center_id');
         $courseIds = DB::table('center_course')->whereIn('center_id', $centerIds)->pluck('course_id');
         $courses = Course::whereIn('id', $courseIds)->get();
+<<<<<<< HEAD
         $batches = Batch::whereIn('course_id', $courseIds)->get();
     } elseif ($user->role_id == 3) {
         $batches = Batch::where('instructor_id', $user->id)->get();
+=======
+        $batches = batch::whereIn('course_id', $courseIds)->get();
+    } elseif ($user->role_id == 3) {
+        $batches = batch::where('instructor_id', $user->id)->get();
+>>>>>>> 8464e592 (Initial commit)
         $courseIds = $batches->pluck('course_id')->unique();
         $courses = Course::whereIn('id', $courseIds)->get();
     } else {
@@ -47,7 +63,11 @@ class Studymaterialcontroller extends Controller
         $length = $request->get('length');
         $searchValue = $request->get('search')['value'] ?? null;
 
+<<<<<<< HEAD
         $query = StudyMaterial::with('batch', 'course');
+=======
+        $query = studymaterial::with('batch', 'course');
+>>>>>>> 8464e592 (Initial commit)
 
         if (!empty($searchValue)) {
             $query->where(function ($q) use ($searchValue) {

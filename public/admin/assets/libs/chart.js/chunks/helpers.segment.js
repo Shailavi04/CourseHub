@@ -828,7 +828,11 @@ function applyAnimationsDefaults(defaults) {
 }
 
 function applyLayoutsDefaults(defaults) {
+<<<<<<< HEAD
     defaults.set('layout', {
+=======
+    defaults.set('frontend.layout', {
+>>>>>>> 8464e592 (Initial commit)
         autoPadding: true,
         padding: {
             top: 0,

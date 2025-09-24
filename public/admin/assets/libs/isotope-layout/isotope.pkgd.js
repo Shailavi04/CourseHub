@@ -1552,7 +1552,11 @@ proto.layout = function() {
   this._manageStamps();
 
   // don't animate first layout
+<<<<<<< HEAD
   var layoutInstant = this._getOption('layoutInstant');
+=======
+  var layoutInstant = this._getOption('frontend.layoutInstant');
+>>>>>>> 8464e592 (Initial commit)
   var isInstant = layoutInstant !== undefined ?
     layoutInstant : !this._isLayoutInited;
   this.layoutItems( this.items, isInstant );
@@ -3139,7 +3143,11 @@ var trim = String.prototype.trim ?
   // Don't animate/transition first layout
   // Or don't animate/transition other layouts
   proto._getIsInstant = function() {
+<<<<<<< HEAD
     var isLayoutInstant = this._getOption('layoutInstant');
+=======
+    var isLayoutInstant = this._getOption('frontend.layoutInstant');
+>>>>>>> 8464e592 (Initial commit)
     var isInstant = isLayoutInstant !== undefined ? isLayoutInstant :
       !this._isLayoutInited;
     this._isInstant = isInstant;

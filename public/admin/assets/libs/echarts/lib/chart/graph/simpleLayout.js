@@ -45,7 +45,11 @@ import { each } from 'zrender/lib/core/util.js';
 import { simpleLayout, simpleLayoutEdge } from './simpleLayoutHelper.js';
 export default function graphSimpleLayout(ecModel, api) {
   ecModel.eachSeriesByType('graph', function (seriesModel) {
+<<<<<<< HEAD
     var layout = seriesModel.get('layout');
+=======
+    var layout = seriesModel.get('frontend.layout');
+>>>>>>> 8464e592 (Initial commit)
     var coordSys = seriesModel.coordinateSystem;
     if (coordSys && coordSys.type !== 'view') {
       var data_1 = seriesModel.getData();

@@ -65,7 +65,11 @@ export default function themeRiverLayout(ecModel, api) {
       var width = rect.width - boundaryGap[0] - boundaryGap[1];
       doThemeRiverLayout(data, seriesModel, width);
     }
+<<<<<<< HEAD
     data.setLayout('layoutInfo', layoutInfo);
+=======
+    data.setLayout('frontend.layoutInfo', layoutInfo);
+>>>>>>> 8464e592 (Initial commit)
   });
 }
 /**

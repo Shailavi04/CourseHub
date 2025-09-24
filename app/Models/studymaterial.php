@@ -27,7 +27,11 @@ class studymaterial extends Model
 
     public function batch()
     {
+<<<<<<< HEAD
         return $this->belongsTo(Batch::class, 'batch_id');
+=======
+        return $this->belongsTo(batch::class, 'batch_id');
+>>>>>>> 8464e592 (Initial commit)
     }
 
     public function creator()

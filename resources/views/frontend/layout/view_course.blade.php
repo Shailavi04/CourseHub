@@ -29,7 +29,11 @@
                         </div>
                         <div class="w-100 ps-lg-4">
                             <h3 class="mb-2" style="color:black !important;">{{ $course->name}}</h3>
+<<<<<<< HEAD
                             <p class="fs-14 mb-3">{{ $course->description}}</p>
+=======
+                            <p class="fs-14 mb-3">jkjgshfgjsdlkfkgjlsd</p>
+>>>>>>> 8464e592 (Initial commit)
                             <div class="d-flex align-items-center gap-2 gap-sm-3 gap-xl-4 flex-wrap my-3 my-sm-0">
                                 <p class="fw-medium d-flex align-items-center mb-0"><img class="me-2" src="{{ asset('frontend/assets/img/icons/book.svg') }}" alt="img">92 Lessons</p>
                                 <p class="fw-medium d-flex align-items-center mb-0"><img class="me-2" src="{{ asset('frontend/assets/img/icons/timer-start.svg')}}" alt="img">{{ $course->duration }}</p>
@@ -64,10 +68,16 @@
                     <div class="card mb-4">
                         <div class="card-body">
                             <h5 class="mb-3">Overview</h5>
+<<<<<<< HEAD
                             <h6 class="mb-2">Course Description</h6>
                             <p>Embark on a transformative journey into AI with Mike Wheeler, your guide in this Udemy Best Seller course on ChatGPT and Prompt Engineering. As an experience instructor who has taught well over 300,000 students, Mike unveils the secrets of developing your own custom GPTs, ensuring your skills shine in the thriving digital marketplace. </p>
                             <p>This course will get your familiar with Generative AI&nbsp;and the effective use of ChatGPT and is perfect for the beginner. You will also learn advanced prompting techniques to take your Prompt Engineering skills to the next level!</p>
                             <h6 class="mb-2">What you'll learn</h6>
+=======
+                            <p> {!! $course->description !!}
+                            </p>
+                            <!-- <h6 class="mb-2">What you'll learn</h6>
+>>>>>>> 8464e592 (Initial commit)
                             <ul class="custom-list mb-3">
                                 <li class="list-item">Become a UX designer</li>
                                 <li class="list-item">You will be able to add UX designer to your CV</li>
@@ -80,7 +90,11 @@
                                 <li class="list-item">You will need a copy of Adobe XD 2019 or above. A free trial can be downloaded from Adobe.</li>
                                 <li class="list-item">No previous design experience is needed.</li>
                                 <li class="list-item">No previous Adobe XD skills are needed.</li>
+<<<<<<< HEAD
                             </ul>
+=======
+                            </ul> -->
+>>>>>>> 8464e592 (Initial commit)
                         </div>
                     </div>
                     <div class="card mb-4">

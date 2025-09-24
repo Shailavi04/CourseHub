@@ -26,7 +26,11 @@ class Course extends Model
 
     public function category()
     {
+<<<<<<< HEAD
         return $this->belongsTo(Category::class);
+=======
+        return $this->belongsTo(category::class);
+>>>>>>> 8464e592 (Initial commit)
     }
 
     public function getImageUrlAttribute()
@@ -62,7 +66,11 @@ class Course extends Model
    public function centers()
     {
         return $this->belongsToMany(
+<<<<<<< HEAD
             Center::class,
+=======
+            center::class,
+>>>>>>> 8464e592 (Initial commit)
             'center_course',
             'course_id',
             'center_id'  

@@ -52,7 +52,11 @@ var ParallelAxis = /** @class */function (_super) {
     return _this;
   }
   ParallelAxis.prototype.isHorizontal = function () {
+<<<<<<< HEAD
     return this.coordinateSystem.getModel().get('layout') !== 'horizontal';
+=======
+    return this.coordinateSystem.getModel().get('frontend.layout') !== 'horizontal';
+>>>>>>> 8464e592 (Initial commit)
   };
   return ParallelAxis;
 }(Axis);

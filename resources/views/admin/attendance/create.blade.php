@@ -81,7 +81,11 @@
                                                     <tr>
                                                         <td class="text-start"
                                                             style="min-width: 160px; position: sticky; left: 0; z-index: 5;">
+<<<<<<< HEAD
                                                             {{ $student->user->name }}</td>
+=======
+                                                            {{ $student->user->name ??'no name'}}</td>
+>>>>>>> 8464e592 (Initial commit)
                                                         @for ($day = 1; $day <= 31; $day++)
                                                             @php
                                                                 $key = $student->id . '_' . $day;
@@ -150,7 +154,11 @@
                                                                 <button type="button"
                                                                     class="btn btn-sm btn-outline-primary px-2 py-1 mark-btn"
                                                                     data-student-id="{{ $student->id }}"
+<<<<<<< HEAD
                                                                     data-student-name="{{ $student->user->name }}"
+=======
+                                                                    data-student-name="{{ $student->user->name ??'no name'}}"
+>>>>>>> 8464e592 (Initial commit)
                                                                     data-day="{{ $day }}" data-bs-toggle="modal"
                                                                     data-bs-target="#markModal">
                                                                     {{ $day }}
@@ -371,4 +379,8 @@
             });
         });
     </script>
+<<<<<<< HEAD
 @endpush
+=======
+@endpush
+>>>>>>> 8464e592 (Initial commit)

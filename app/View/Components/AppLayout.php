@@ -12,6 +12,10 @@ class AppLayout extends Component
      */
     public function render(): View
     {
+<<<<<<< HEAD
         return view('layouts.app');
+=======
+        return view('frontend.layouts.app');
+>>>>>>> 8464e592 (Initial commit)
     }
 }

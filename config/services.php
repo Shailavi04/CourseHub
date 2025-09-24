@@ -31,4 +31,12 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+<<<<<<< HEAD
+=======
+    'razorpay' => [
+        'key_id'     => env('RAZORPAY_KEY'),
+        'key_secret' => env('RAZORPAY_SECRET'),
+    ],
+
+>>>>>>> 8464e592 (Initial commit)
 ];

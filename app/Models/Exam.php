@@ -28,6 +28,10 @@ class Exam extends Model
     // Relationships
     public function batch()
     {
+<<<<<<< HEAD
         return $this->belongsTo(Batch::class);
+=======
+        return $this->belongsTo(batch::class);
+>>>>>>> 8464e592 (Initial commit)
     }
 }

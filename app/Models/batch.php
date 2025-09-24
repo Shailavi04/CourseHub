@@ -48,12 +48,30 @@ class batch extends Model
             $this->attributes['schedule'] = $value;
         }
     }
+<<<<<<< HEAD
 
+=======
+    public function instructor()
+    {
+        return $this->belongsTo(instructor::class);
+    }
+    public function classrooms()
+    {
+        return $this->hasMany(classroom::class);
+    }
+>>>>>>> 8464e592 (Initial commit)
 
     public function assignments()
     {
         return $this->hasMany(Assignment::class, 'batch_id');
     }
 
+<<<<<<< HEAD
     
+=======
+    public function lectures()
+    {
+        return $this->hasMany(Lecture::class);
+    }
+>>>>>>> 8464e592 (Initial commit)
 }

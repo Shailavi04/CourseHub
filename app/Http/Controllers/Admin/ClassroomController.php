@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+<<<<<<< HEAD
 use Illuminate\Http\Request;
 use App\Models\Classroom;
 use App\Models\Batch;
@@ -10,13 +11,26 @@ use App\Models\center;
 use Illuminate\Support\Facades\DB;
 
 class ClassroomController extends Controller
+=======
+use App\Models\batch;
+use Illuminate\Http\Request;
+use App\Models\center;
+use App\Models\classroom;
+use Illuminate\Support\Facades\DB;
+
+class classroomController extends Controller
+>>>>>>> 8464e592 (Initial commit)
 {
     public function index()
     {
         $user = auth()->user();
 
         if ($user->role_id == 1) {
+<<<<<<< HEAD
             $batches = Batch::all();
+=======
+            $batches = batch::all();
+>>>>>>> 8464e592 (Initial commit)
         } elseif ($user->role_id == 2) {
             $centerIds = DB::table('center_user')
                 ->where('user_id', $user->id)
@@ -30,13 +44,21 @@ class ClassroomController extends Controller
                 ->whereIn('course_id', $courseIds)
                 ->pluck('id');
 
+<<<<<<< HEAD
             $batches = Batch::whereIn('id', $batchIds)->get();
+=======
+            $batches = batch::whereIn('id', $batchIds)->get();
+>>>>>>> 8464e592 (Initial commit)
         } elseif ($user->role_id == 3) {
             $batchIds = DB::table('batches')
                 ->where('instructor_id', $user->id)
                 ->pluck('id');
 
+<<<<<<< HEAD
             $batches = Batch::whereIn('id', $batchIds)->get();
+=======
+            $batches = batch::whereIn('id', $batchIds)->get();
+>>>>>>> 8464e592 (Initial commit)
         } else {
             $batches = collect();
         }
@@ -53,7 +75,11 @@ class ClassroomController extends Controller
         $searchValue = $request->input('search.value') ?? null;
 
         $user = auth()->user();
+<<<<<<< HEAD
         $query = Classroom::with('batch');
+=======
+        $query = classroom::with('batch');
+>>>>>>> 8464e592 (Initial commit)
 
         // ROLE BASED FILTERS
         if ($user->role_id == 2) {
@@ -70,6 +96,11 @@ class ClassroomController extends Controller
                 ->whereIn('course_id', $courseIds)
                 ->pluck('id');
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> 8464e592 (Initial commit)
             $query->whereIn('batch_id', $batchIds);
         } elseif ($user->role_id == 3) {
             $batchIds = DB::table('batches')
@@ -173,7 +204,11 @@ class ClassroomController extends Controller
         ]);
     }
 
+<<<<<<< HEAD
     // Store Classroom
+=======
+    // Store classroom
+>>>>>>> 8464e592 (Initial commit)
     public function store(Request $request)
     {
         $request->validate([
@@ -183,7 +218,11 @@ class ClassroomController extends Controller
             'no_of_seats' => 'nullable|integer|min:1',
         ]);
 
+<<<<<<< HEAD
         Classroom::create([
+=======
+        classroom::create([
+>>>>>>> 8464e592 (Initial commit)
             'name' => $request->name,
             'type' => $request->type,
             'batch_id' => $request->batch_id,
@@ -194,6 +233,7 @@ class ClassroomController extends Controller
             'active' => 1,
         ]);
 
+<<<<<<< HEAD
         return redirect()->back()->with('success', 'Classroom created successfully.');
     }
 
@@ -208,6 +248,22 @@ class ClassroomController extends Controller
     public function update(Request $request, $id)
     {
         $classroom = Classroom::findOrFail($id);
+=======
+        return redirect()->back()->with('success', 'classroom created successfully.');
+    }
+
+    // Get classroom for Edit (AJAX)
+    public function edit($id)
+    {
+        $classroom = classroom::findOrFail($id);
+        return response()->json(['classroom' => $classroom]);
+    }
+
+    // Update classroom
+    public function update(Request $request, $id)
+    {
+        $classroom = classroom::findOrFail($id);
+>>>>>>> 8464e592 (Initial commit)
 
         $request->validate([
             'name' => 'required|string|max:255',
@@ -227,6 +283,7 @@ class ClassroomController extends Controller
             'active' => $request->active ?? 1,
         ]);
 
+<<<<<<< HEAD
         return redirect()->back()->with('success', 'Classroom updated successfully.');
     }
 
@@ -237,6 +294,18 @@ class ClassroomController extends Controller
         $classroom->delete();
 
         return redirect()->back()->with('success', 'Classroom deleted successfully.');
+=======
+        return redirect()->back()->with('success', 'classroom updated successfully.');
+    }
+
+    // Delete classroom
+    public function destroy($id)
+    {
+        $classroom = classroom::findOrFail($id);
+        $classroom->delete();
+
+        return redirect()->back()->with('success', 'classroom deleted successfully.');
+>>>>>>> 8464e592 (Initial commit)
     }
 
     public function map()

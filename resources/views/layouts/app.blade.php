@@ -16,7 +16,11 @@
     </head>
     <body class="font-sans antialiased">
         <div class="min-h-screen bg-gray-100">
+<<<<<<< HEAD
             @include('layouts.navigation')
+=======
+            @include('frontend.layouts.navigation')
+>>>>>>> 8464e592 (Initial commit)
 
             <!-- Page Heading -->
             @if (isset($header))

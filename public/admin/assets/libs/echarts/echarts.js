@@ -49033,8 +49033,13 @@
         }
       }
       var rect = this.getBoundingRect();
+<<<<<<< HEAD
       var centerOption = geoModel.get('layoutCenter');
       var sizeOption = geoModel.get('layoutSize');
+=======
+      var centerOption = geoModel.get('frontend.layoutCenter');
+      var sizeOption = geoModel.get('frontend.layoutSize');
+>>>>>>> 8464e592 (Initial commit)
       var viewWidth = api.getWidth();
       var viewHeight = api.getHeight();
       var aspect = rect.width / rect.height * this.aspectScale;
@@ -49885,7 +49890,11 @@
         var data = seriesModel.getData();
         var layoutInfo = seriesModel.layoutInfo;
         var group = this._mainGroup;
+<<<<<<< HEAD
         var layout = seriesModel.get('layout');
+=======
+        var layout = seriesModel.get('frontend.layout');
+>>>>>>> 8464e592 (Initial commit)
         if (layout === 'radial') {
           group.x = layoutInfo.x + layoutInfo.width / 2;
           group.y = layoutInfo.y + layoutInfo.height / 2;
@@ -50087,7 +50096,11 @@
         y: targetLayout.y
       }, seriesModel);
       var symbolPath = symbolEl.getSymbolPath();
+<<<<<<< HEAD
       if (seriesModel.get('layout') === 'radial') {
+=======
+      if (seriesModel.get('frontend.layout') === 'radial') {
+>>>>>>> 8464e592 (Initial commit)
         var realRoot = virtualRoot.children[0];
         var rootLayout = realRoot.getLayout();
         var length_1 = realRoot.children.length;
@@ -50162,7 +50175,11 @@
     function drawEdge(seriesModel, node, virtualRoot, symbolEl, sourceOldLayout, sourceLayout, targetLayout, group) {
       var itemModel = node.getModel();
       var edgeShape = seriesModel.get('edgeShape');
+<<<<<<< HEAD
       var layout = seriesModel.get('layout');
+=======
+      var layout = seriesModel.get('frontend.layout');
+>>>>>>> 8464e592 (Initial commit)
       var orient = seriesModel.getOrient();
       var curvature = seriesModel.get(['lineStyle', 'curveness']);
       var edgeForkPosition = seriesModel.get('edgeForkPosition');
@@ -50241,7 +50258,11 @@
       // the source at the same time. the same reason as above.
       var edge = symbolEl.__edge || (source.isExpand === false || source.children.length === 1 ? sourceEdge : undefined);
       var edgeShape = seriesModel.get('edgeShape');
+<<<<<<< HEAD
       var layoutOpt = seriesModel.get('layout');
+=======
+      var layoutOpt = seriesModel.get('frontend.layout');
+>>>>>>> 8464e592 (Initial commit)
       var orient = seriesModel.get('orient');
       var curvature = seriesModel.get(['lineStyle', 'curveness']);
       if (edge) {
@@ -50257,7 +50278,11 @@
             },
             removeOpt: removeAnimationOpt
           });
+<<<<<<< HEAD
         } else if (edgeShape === 'polyline' && seriesModel.get('layout') === 'orthogonal') {
+=======
+        } else if (edgeShape === 'polyline' && seriesModel.get('frontend.layout') === 'orthogonal') {
+>>>>>>> 8464e592 (Initial commit)
           removeElement(edge, {
             shape: {
               parentPoint: [sourceLayout.x, sourceLayout.y],
@@ -51057,7 +51082,11 @@
     function commonLayout(seriesModel, api) {
       var layoutInfo = getViewRect$1(seriesModel, api);
       seriesModel.layoutInfo = layoutInfo;
+<<<<<<< HEAD
       var layout = seriesModel.get('layout');
+=======
+      var layout = seriesModel.get('frontend.layout');
+>>>>>>> 8464e592 (Initial commit)
       var width = 0;
       var height = 0;
       var separation$1 = null;
@@ -54012,7 +54041,11 @@
 
     function graphSimpleLayout(ecModel, api) {
       ecModel.eachSeriesByType('graph', function (seriesModel) {
+<<<<<<< HEAD
         var layout = seriesModel.get('layout');
+=======
+        var layout = seriesModel.get('frontend.layout');
+>>>>>>> 8464e592 (Initial commit)
         var coordSys = seriesModel.coordinateSystem;
         if (coordSys && coordSys.type !== 'view') {
           var data_1 = seriesModel.getData();
@@ -54253,7 +54286,11 @@
 
     function graphCircularLayout(ecModel) {
       ecModel.eachSeriesByType('graph', function (seriesModel) {
+<<<<<<< HEAD
         if (seriesModel.get('layout') === 'circular') {
+=======
+        if (seriesModel.get('frontend.layout') === 'circular') {
+>>>>>>> 8464e592 (Initial commit)
           circularLayout(seriesModel, 'symbolSize');
         }
       });
@@ -54398,7 +54435,11 @@
         if (coordSys && coordSys.type !== 'view') {
           return;
         }
+<<<<<<< HEAD
         if (graphSeries.get('layout') === 'force') {
+=======
+        if (graphSeries.get('frontend.layout') === 'force') {
+>>>>>>> 8464e592 (Initial commit)
           var preservedPoints_1 = graphSeries.preservedPoints || {};
           var graph_1 = graphSeries.getGraph();
           var nodeData_1 = graph_1.data;
@@ -55289,7 +55330,11 @@
         if (forceLayout) {
           this._startForceLayoutIteration(forceLayout, layoutAnimation);
         }
+<<<<<<< HEAD
         var layout = seriesModel.get('layout');
+=======
+        var layout = seriesModel.get('frontend.layout');
+>>>>>>> 8464e592 (Initial commit)
         data.graph.eachNode(function (node) {
           var idx = node.dataIndex;
           var el = node.getGraphicEl();
@@ -55353,7 +55398,11 @@
             };
           }
         });
+<<<<<<< HEAD
         var circularRotateLabel = seriesModel.get('layout') === 'circular' && seriesModel.get(['circular', 'rotateLabel']);
+=======
+        var circularRotateLabel = seriesModel.get('frontend.layout') === 'circular' && seriesModel.get(['circular', 'rotateLabel']);
+>>>>>>> 8464e592 (Initial commit)
         var cx = data.getLayout('cx');
         var cy = data.getLayout('cy');
         data.graph.eachNode(function (node) {
@@ -56038,7 +56087,11 @@
       GraphSeriesModel.prototype.isAnimationEnabled = function () {
         return _super.prototype.isAnimationEnabled.call(this)
         // Not enable animation when do force layout
+<<<<<<< HEAD
         && !(this.get('layout') === 'force' && this.get(['force', 'layoutAnimation']));
+=======
+        && !(this.get('frontend.layout') === 'force' && this.get(['force', 'layoutAnimation']));
+>>>>>>> 8464e592 (Initial commit)
       };
       GraphSeriesModel.type = 'series.graph';
       GraphSeriesModel.dependencies = ['grid', 'polar', 'geo', 'singleAxis', 'calendar'];
@@ -57497,7 +57550,11 @@
           height: rect.height
         }
       });
+<<<<<<< HEAD
       var dim = parallelModel.get('layout') === 'horizontal' ? 'width' : 'height';
+=======
+      var dim = parallelModel.get('frontend.layout') === 'horizontal' ? 'width' : 'height';
+>>>>>>> 8464e592 (Initial commit)
       rectEl.setShape(dim, 0);
       initProps(rectEl, {
         shape: {
@@ -57935,7 +57992,11 @@
         return _this;
       }
       ParallelAxis.prototype.isHorizontal = function () {
+<<<<<<< HEAD
         return this.coordinateSystem.getModel().get('layout') !== 'horizontal';
+=======
+        return this.coordinateSystem.getModel().get('frontend.layout') !== 'horizontal';
+>>>>>>> 8464e592 (Initial commit)
       };
       return ParallelAxis;
     }(Axis);
@@ -58145,7 +58206,11 @@
         var rect = this._rect;
         var xy = ['x', 'y'];
         var wh = ['width', 'height'];
+<<<<<<< HEAD
         var layout = parallelModel.get('layout');
+=======
+        var layout = parallelModel.get('frontend.layout');
+>>>>>>> 8464e592 (Initial commit)
         var pixelDimIndex = layout === 'horizontal' ? 0 : 1;
         var layoutLength = rect[wh[pixelDimIndex]];
         var layoutExtent = [0, layoutLength];
@@ -59906,7 +59971,11 @@
         var filteredNodes = filter(nodes, function (node) {
           return node.getLayout().value === 0;
         });
+<<<<<<< HEAD
         var iterations = filteredNodes.length !== 0 ? 0 : seriesModel.get('layoutIterations');
+=======
+        var iterations = filteredNodes.length !== 0 ? 0 : seriesModel.get('frontend.layoutIterations');
+>>>>>>> 8464e592 (Initial commit)
         var orient = seriesModel.get('orient');
         var nodeAlign = seriesModel.get('nodeAlign');
         layoutSankey(nodes, edges, nodeWidth, nodeGap, width, height, iterations, orient, nodeAlign);
@@ -60571,7 +60640,11 @@
         if (!this._data) {
           group.removeAll();
         }
+<<<<<<< HEAD
         var constDim = seriesModel.get('layout') === 'horizontal' ? 1 : 0;
+=======
+        var constDim = seriesModel.get('frontend.layout') === 'horizontal' ? 1 : 0;
+>>>>>>> 8464e592 (Initial commit)
         data.diff(oldData).add(function (newIdx) {
           if (data.hasValue(newIdx)) {
             var itemLayout = data.getItemLayout(newIdx);
@@ -60757,7 +60830,11 @@
       var coordSys = seriesModel.coordinateSystem;
       var data = seriesModel.getData();
       var halfWidth = boxWidth / 2;
+<<<<<<< HEAD
       var cDimIdx = seriesModel.get('layout') === 'horizontal' ? 0 : 1;
+=======
+      var cDimIdx = seriesModel.get('frontend.layout') === 'horizontal' ? 0 : 1;
+>>>>>>> 8464e592 (Initial commit)
       var vDimIdx = 1 - cDimIdx;
       var coordDims = ['x', 'y'];
       var cDim = data.mapDimension(coordDims[cDimIdx]);
@@ -63888,7 +63965,11 @@
         var self = this;
         var group = this.group;
         var layersSeries = seriesModel.getLayerSeries();
+<<<<<<< HEAD
         var layoutInfo = data.getLayout('layoutInfo');
+=======
+        var layoutInfo = data.getLayout('frontend.layoutInfo');
+>>>>>>> 8464e592 (Initial commit)
         var rect = layoutInfo.rect;
         var boundaryGap = layoutInfo.boundaryGap;
         group.x = 0;
@@ -64238,7 +64319,11 @@
           var width = rect.width - boundaryGap[0] - boundaryGap[1];
           doThemeRiverLayout(data, seriesModel, width);
         }
+<<<<<<< HEAD
         data.setLayout('layoutInfo', layoutInfo);
+=======
+        data.setLayout('frontend.layoutInfo', layoutInfo);
+>>>>>>> 8464e592 (Initial commit)
       });
     }
     /**

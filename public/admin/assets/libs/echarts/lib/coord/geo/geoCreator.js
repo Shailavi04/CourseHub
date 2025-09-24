@@ -93,8 +93,13 @@ function resizeGeo(geoModel, api) {
     }
   }
   var rect = this.getBoundingRect();
+<<<<<<< HEAD
   var centerOption = geoModel.get('layoutCenter');
   var sizeOption = geoModel.get('layoutSize');
+=======
+  var centerOption = geoModel.get('frontend.layoutCenter');
+  var sizeOption = geoModel.get('frontend.layoutSize');
+>>>>>>> 8464e592 (Initial commit)
   var viewWidth = api.getWidth();
   var viewHeight = api.getHeight();
   var aspect = rect.width / rect.height * this.aspectScale;

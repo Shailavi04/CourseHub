@@ -40,6 +40,10 @@
     </script>
 
     <script src="https://maps.googleapis.com/maps/api/js?key=
+<<<<<<< HEAD
     your-api-key
+=======
+    your-api-key 
+>>>>>>> 8464e592 (Initial commit)
         &callback=initMap" async defer></script>
 @endpush

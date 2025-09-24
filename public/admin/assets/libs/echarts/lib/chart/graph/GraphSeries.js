@@ -187,7 +187,11 @@ var GraphSeriesModel = /** @class */function (_super) {
   GraphSeriesModel.prototype.isAnimationEnabled = function () {
     return _super.prototype.isAnimationEnabled.call(this)
     // Not enable animation when do force layout
+<<<<<<< HEAD
     && !(this.get('layout') === 'force' && this.get(['force', 'layoutAnimation']));
+=======
+    && !(this.get('frontend.layout') === 'force' && this.get(['force', 'layoutAnimation']));
+>>>>>>> 8464e592 (Initial commit)
   };
   GraphSeriesModel.type = 'series.graph';
   GraphSeriesModel.dependencies = ['grid', 'polar', 'geo', 'singleAxis', 'calendar'];

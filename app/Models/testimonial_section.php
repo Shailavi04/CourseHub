@@ -21,8 +21,12 @@ class testimonial_section extends Model
 
     public function contents()
     {
+<<<<<<< HEAD
 
 
         return $this->belongsTo(testimonial_content::class, 'testimonial_section_id', 'id');
+=======
+        return $this->hasMany(testimonial_content::class, 'testimonial_section_id');
+>>>>>>> 8464e592 (Initial commit)
     }
 }

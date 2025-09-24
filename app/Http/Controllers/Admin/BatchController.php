@@ -3,9 +3,15 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+<<<<<<< HEAD
 use App\Models\Courses;
 use App\Models\students_instructor;
 use App\Models\Batch;
+=======
+use App\Models\batch;
+use App\Models\Courses;
+use App\Models\students_instructor;
+>>>>>>> 8464e592 (Initial commit)
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -60,7 +66,11 @@ class BatchController extends Controller
 
         $data['schedule'] = isset($data['schedule']) ? implode(',', $data['schedule']) : null;
 
+<<<<<<< HEAD
         Batch::create($data);
+=======
+        batch::create($data);
+>>>>>>> 8464e592 (Initial commit)
 
         return redirect()->back()->with('success', 'Batch created successfully.');
     }
@@ -73,7 +83,11 @@ class BatchController extends Controller
 
         $user = auth()->user();
 
+<<<<<<< HEAD
         $query = Batch::with('course'); // eager load course
+=======
+        $query = batch::with('course'); // eager load course
+>>>>>>> 8464e592 (Initial commit)
 
         if ($user->role_id != 1) {
             $centerIds = DB::table('center_user')
@@ -91,7 +105,11 @@ class BatchController extends Controller
             });
         }
 
+<<<<<<< HEAD
         $totalRecords = Batch::count(); // total batches (without search)
+=======
+        $totalRecords = batch::count(); // total batches (without search)
+>>>>>>> 8464e592 (Initial commit)
         $totalFiltered = (clone $query)->count();
 
         if (is_numeric($length) && $length > 0) {
@@ -176,7 +194,11 @@ data-bs-target="#editBatchModal">
 
     public function edit($id)
     {
+<<<<<<< HEAD
         $batch = Batch::findOrFail($id);
+=======
+        $batch = batch::findOrFail($id);
+>>>>>>> 8464e592 (Initial commit)
 
         return response()->json(['batch' => $batch]);
     }
@@ -192,7 +214,11 @@ data-bs-target="#editBatchModal">
             'schedule.*' => 'string',
         ]);
 
+<<<<<<< HEAD
         $batch = Batch::findOrFail($id);
+=======
+        $batch = batch::findOrFail($id);
+>>>>>>> 8464e592 (Initial commit)
 
         // Only update relevant fields
         $batch->name = $request->name;

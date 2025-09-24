@@ -24,7 +24,11 @@ class assignment extends Model
 
     public function batch()
     {
+<<<<<<< HEAD
         return $this->belongsTo(Batch::class);
+=======
+        return $this->belongsTo(batch::class);
+>>>>>>> 8464e592 (Initial commit)
     }
 
     public function course()

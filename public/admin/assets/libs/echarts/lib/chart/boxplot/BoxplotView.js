@@ -64,7 +64,11 @@ var BoxplotView = /** @class */function (_super) {
     if (!this._data) {
       group.removeAll();
     }
+<<<<<<< HEAD
     var constDim = seriesModel.get('layout') === 'horizontal' ? 1 : 0;
+=======
+    var constDim = seriesModel.get('frontend.layout') === 'horizontal' ? 1 : 0;
+>>>>>>> 8464e592 (Initial commit)
     data.diff(oldData).add(function (newIdx) {
       if (data.hasValue(newIdx)) {
         var itemLayout = data.getItemLayout(newIdx);

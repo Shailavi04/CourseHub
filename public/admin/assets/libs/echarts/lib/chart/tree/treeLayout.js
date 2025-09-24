@@ -51,7 +51,11 @@ export default function treeLayout(ecModel, api) {
 function commonLayout(seriesModel, api) {
   var layoutInfo = getViewRect(seriesModel, api);
   seriesModel.layoutInfo = layoutInfo;
+<<<<<<< HEAD
   var layout = seriesModel.get('layout');
+=======
+  var layout = seriesModel.get('frontend.layout');
+>>>>>>> 8464e592 (Initial commit)
   var width = 0;
   var height = 0;
   var separation = null;

@@ -13,6 +13,10 @@ class Student extends Model
 
     protected $fillable = [
         'center_id',
+<<<<<<< HEAD
+=======
+        'phone_number',
+>>>>>>> 8464e592 (Initial commit)
         'user_id',
         'gender',
         'dob',
@@ -52,9 +56,16 @@ class Student extends Model
         return $this->hasMany(Transaction::class);
     }
 
+<<<<<<< HEAD
     // Student.php model
+=======
+>>>>>>> 8464e592 (Initial commit)
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
     }
+<<<<<<< HEAD
+=======
+
+>>>>>>> 8464e592 (Initial commit)
 }

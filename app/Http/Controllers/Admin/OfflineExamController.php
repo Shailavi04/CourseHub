@@ -5,14 +5,22 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Exam;
+<<<<<<< HEAD
 use App\Models\Batch;
+=======
+use App\Models\batch;
+>>>>>>> 8464e592 (Initial commit)
 use Illuminate\Support\Facades\DB;
 
 class OfflineExamController extends Controller
 {
     public function index()
     {
+<<<<<<< HEAD
         $batches = Batch::all();
+=======
+        $batches = batch::all();
+>>>>>>> 8464e592 (Initial commit)
         return view('admin.exam.offline', compact('batches'));
     }
 

@@ -21,4 +21,8 @@ class AdminMiddleware
         }
         return $next($request);
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 8464e592 (Initial commit)

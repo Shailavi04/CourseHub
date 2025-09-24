@@ -44,7 +44,11 @@
 import { circularLayout } from './circularLayoutHelper.js';
 export default function graphCircularLayout(ecModel) {
   ecModel.eachSeriesByType('graph', function (seriesModel) {
+<<<<<<< HEAD
     if (seriesModel.get('layout') === 'circular') {
+=======
+    if (seriesModel.get('frontend.layout') === 'circular') {
+>>>>>>> 8464e592 (Initial commit)
       circularLayout(seriesModel, 'symbolSize');
     }
   });

@@ -19,4 +19,8 @@ class option extends Model
     {
         return $this->belongsTo(Question::class);
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 8464e592 (Initial commit)

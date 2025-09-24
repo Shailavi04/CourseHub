@@ -5,7 +5,11 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\category;
 use App\Models\center;
+<<<<<<< HEAD
 use App\Models\course;
+=======
+use App\Models\Course;
+>>>>>>> 8464e592 (Initial commit)
 use App\Models\Enrollment;
 use App\Models\Student;
 use DOMDocument;
@@ -20,7 +24,11 @@ class CourseController extends Controller
 
         if ($user->role_id == 1) { // Admin
             $centers = Center::all();
+<<<<<<< HEAD
             $categories = Category::all();
+=======
+            $categories = category::all();
+>>>>>>> 8464e592 (Initial commit)
             $courses  = [];
         } else { // Staff
             $assignedCenterIds = DB::table('center_user')

@@ -131,7 +131,11 @@ var TreeView = /** @class */function (_super) {
     var data = seriesModel.getData();
     var layoutInfo = seriesModel.layoutInfo;
     var group = this._mainGroup;
+<<<<<<< HEAD
     var layout = seriesModel.get('layout');
+=======
+    var layout = seriesModel.get('frontend.layout');
+>>>>>>> 8464e592 (Initial commit)
     if (layout === 'radial') {
       group.x = layoutInfo.x + layoutInfo.width / 2;
       group.y = layoutInfo.y + layoutInfo.height / 2;
@@ -333,7 +337,11 @@ function updateNode(data, dataIndex, symbolEl, group, seriesModel) {
     y: targetLayout.y
   }, seriesModel);
   var symbolPath = symbolEl.getSymbolPath();
+<<<<<<< HEAD
   if (seriesModel.get('layout') === 'radial') {
+=======
+  if (seriesModel.get('frontend.layout') === 'radial') {
+>>>>>>> 8464e592 (Initial commit)
     var realRoot = virtualRoot.children[0];
     var rootLayout = realRoot.getLayout();
     var length_1 = realRoot.children.length;
@@ -408,7 +416,11 @@ function updateNode(data, dataIndex, symbolEl, group, seriesModel) {
 function drawEdge(seriesModel, node, virtualRoot, symbolEl, sourceOldLayout, sourceLayout, targetLayout, group) {
   var itemModel = node.getModel();
   var edgeShape = seriesModel.get('edgeShape');
+<<<<<<< HEAD
   var layout = seriesModel.get('layout');
+=======
+  var layout = seriesModel.get('frontend.layout');
+>>>>>>> 8464e592 (Initial commit)
   var orient = seriesModel.getOrient();
   var curvature = seriesModel.get(['lineStyle', 'curveness']);
   var edgeForkPosition = seriesModel.get('edgeForkPosition');
@@ -487,7 +499,11 @@ function removeNodeEdge(node, data, group, seriesModel, removeAnimationOpt) {
   // the source at the same time. the same reason as above.
   var edge = symbolEl.__edge || (source.isExpand === false || source.children.length === 1 ? sourceEdge : undefined);
   var edgeShape = seriesModel.get('edgeShape');
+<<<<<<< HEAD
   var layoutOpt = seriesModel.get('layout');
+=======
+  var layoutOpt = seriesModel.get('frontend.layout');
+>>>>>>> 8464e592 (Initial commit)
   var orient = seriesModel.get('orient');
   var curvature = seriesModel.get(['lineStyle', 'curveness']);
   if (edge) {
@@ -503,7 +519,11 @@ function removeNodeEdge(node, data, group, seriesModel, removeAnimationOpt) {
         },
         removeOpt: removeAnimationOpt
       });
+<<<<<<< HEAD
     } else if (edgeShape === 'polyline' && seriesModel.get('layout') === 'orthogonal') {
+=======
+    } else if (edgeShape === 'polyline' && seriesModel.get('frontend.layout') === 'orthogonal') {
+>>>>>>> 8464e592 (Initial commit)
       graphic.removeElement(edge, {
         shape: {
           parentPoint: [sourceLayout.x, sourceLayout.y],

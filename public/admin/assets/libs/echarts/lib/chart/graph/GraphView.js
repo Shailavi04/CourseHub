@@ -113,7 +113,11 @@ var GraphView = /** @class */function (_super) {
     if (forceLayout) {
       this._startForceLayoutIteration(forceLayout, layoutAnimation);
     }
+<<<<<<< HEAD
     var layout = seriesModel.get('layout');
+=======
+    var layout = seriesModel.get('frontend.layout');
+>>>>>>> 8464e592 (Initial commit)
     data.graph.eachNode(function (node) {
       var idx = node.dataIndex;
       var el = node.getGraphicEl();
@@ -177,7 +181,11 @@ var GraphView = /** @class */function (_super) {
         };
       }
     });
+<<<<<<< HEAD
     var circularRotateLabel = seriesModel.get('layout') === 'circular' && seriesModel.get(['circular', 'rotateLabel']);
+=======
+    var circularRotateLabel = seriesModel.get('frontend.layout') === 'circular' && seriesModel.get(['circular', 'rotateLabel']);
+>>>>>>> 8464e592 (Initial commit)
     var cx = data.getLayout('cx');
     var cy = data.getLayout('cy');
     data.graph.eachNode(function (node) {

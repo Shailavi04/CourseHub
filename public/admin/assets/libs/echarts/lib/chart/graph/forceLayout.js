@@ -54,7 +54,11 @@ export default function graphForceLayout(ecModel) {
     if (coordSys && coordSys.type !== 'view') {
       return;
     }
+<<<<<<< HEAD
     if (graphSeries.get('layout') === 'force') {
+=======
+    if (graphSeries.get('frontend.layout') === 'force') {
+>>>>>>> 8464e592 (Initial commit)
       var preservedPoints_1 = graphSeries.preservedPoints || {};
       var graph_1 = graphSeries.getGraph();
       var nodeData_1 = graph_1.data;

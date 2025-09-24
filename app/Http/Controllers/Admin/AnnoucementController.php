@@ -6,7 +6,11 @@ use App\Events\AnnouncementCreated;
 use App\Http\Controllers\Controller;
 use App\Models\annoucement;
 use App\Models\batch;
+<<<<<<< HEAD
 use App\Models\Classroom;
+=======
+use App\Models\classroom;
+>>>>>>> 8464e592 (Initial commit)
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -15,7 +19,11 @@ class AnnoucementController extends Controller
     // Show list page
     public function index()
     {
+<<<<<<< HEAD
         $classrooms = Classroom::all(); // optional classroom selection
+=======
+        $classrooms = classroom::all(); // optional classroom selection
+>>>>>>> 8464e592 (Initial commit)
         return view('admin.announcement.index', compact('classrooms'));
     }
 
@@ -127,7 +135,11 @@ class AnnoucementController extends Controller
         $users = User::where('role_id', $recipient)
             ->where(function ($q) use ($request, $recipient) {
                 if ($recipient == 3) { // Instructor
+<<<<<<< HEAD
                     $instructorId = Batch::find($request->classroom_id)?->instructor_id;
+=======
+                    $instructorId = batch::find($request->classroom_id)?->instructor_id;
+>>>>>>> 8464e592 (Initial commit)
                     if ($instructorId) $q->where('id', $instructorId);
                 } elseif ($recipient == 4) { // Students
                     $q->whereHas('batches', function ($q2) use ($request) {

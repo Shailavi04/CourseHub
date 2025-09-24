@@ -11,6 +11,10 @@ class classroom extends Model
 
     protected $fillable = [
         'batch_id',
+<<<<<<< HEAD
+=======
+        
+>>>>>>> 8464e592 (Initial commit)
         'name',
         'code',
         'type',
@@ -25,6 +29,15 @@ class classroom extends Model
     // Relationships
     public function batch()
     {
+<<<<<<< HEAD
         return $this->belongsTo(Batch::class, 'batch_id');
+=======
+        return $this->belongsTo(batch::class, 'batch_id');
+    }
+
+    public function lectures()
+    {
+        return $this->hasMany(Lecture::class);
+>>>>>>> 8464e592 (Initial commit)
     }
 }

@@ -123,7 +123,11 @@ function layoutSingleSeries(seriesModel, offset, boxWidth) {
   var coordSys = seriesModel.coordinateSystem;
   var data = seriesModel.getData();
   var halfWidth = boxWidth / 2;
+<<<<<<< HEAD
   var cDimIdx = seriesModel.get('layout') === 'horizontal' ? 0 : 1;
+=======
+  var cDimIdx = seriesModel.get('frontend.layout') === 'horizontal' ? 0 : 1;
+>>>>>>> 8464e592 (Initial commit)
   var vDimIdx = 1 - cDimIdx;
   var coordDims = ['x', 'y'];
   var cDim = data.mapDimension(coordDims[cDimIdx]);

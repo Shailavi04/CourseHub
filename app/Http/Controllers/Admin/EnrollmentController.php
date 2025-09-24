@@ -27,7 +27,11 @@ class EnrollmentController extends Controller
         if ($user->role_id == 1) {
             // Admin sees all data
             $centers = DB::table('centers')->get();
+<<<<<<< HEAD
             $students = Student::with('user')->get(); // Eloquent with relation
+=======
+            $students = Student::with(relations: 'user')->get(); // Eloquent with relation
+>>>>>>> 8464e592 (Initial commit)
             $courses = DB::table('courses')->get();
         } else {
             $userCenterIds = DB::table('center_user')
@@ -41,7 +45,10 @@ class EnrollmentController extends Controller
                 ->whereIn('center_id', $userCenterIds)
                 ->get();
 
+<<<<<<< HEAD
             // dd($students);
+=======
+>>>>>>> 8464e592 (Initial commit)
 
             $courses = DB::table('courses')->whereIn('center_id', $userCenterIds)->get();
         }

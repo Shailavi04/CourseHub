@@ -144,7 +144,11 @@ var Parallel = /** @class */function () {
     var rect = this._rect;
     var xy = ['x', 'y'];
     var wh = ['width', 'height'];
+<<<<<<< HEAD
     var layout = parallelModel.get('layout');
+=======
+    var layout = parallelModel.get('frontend.layout');
+>>>>>>> 8464e592 (Initial commit)
     var pixelDimIndex = layout === 'horizontal' ? 0 : 1;
     var layoutLength = rect[wh[pixelDimIndex]];
     var layoutExtent = [0, layoutLength];

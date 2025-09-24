@@ -3,17 +3,29 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+<<<<<<< HEAD
 use App\Models\Role;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Spatie\Permission\Models\Permission;
+=======
+use App\Models\PermissionCustom;
+use App\Models\Role;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+;
+>>>>>>> 8464e592 (Initial commit)
 
 class RoleController extends Controller
 {
     public function index()
     {
 
+<<<<<<< HEAD
         $permissions = Permission::get();
+=======
+        $permissions = PermissionCustom::get();
+>>>>>>> 8464e592 (Initial commit)
 
         return view('admin.role.index', compact('permissions'));
     }

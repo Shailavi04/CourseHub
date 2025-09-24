@@ -63,7 +63,11 @@ var ThemeRiverView = /** @class */function (_super) {
     var self = this;
     var group = this.group;
     var layersSeries = seriesModel.getLayerSeries();
+<<<<<<< HEAD
     var layoutInfo = data.getLayout('layoutInfo');
+=======
+    var layoutInfo = data.getLayout('frontend.layoutInfo');
+>>>>>>> 8464e592 (Initial commit)
     var rect = layoutInfo.rect;
     var boundaryGap = layoutInfo.boundaryGap;
     group.x = 0;

@@ -26,6 +26,7 @@ class PermissionController extends Controller
 
         $totalRecords = Permission::count();
 
+<<<<<<< HEAD
         $query = Permission::with('module');
 
         if (!empty($search)) {
@@ -35,6 +36,12 @@ class PermissionController extends Controller
                         $q2->where('name', 'like', "%{$search}%");
                     });
             });
+=======
+        $query = Permission::query();
+
+        if (!empty($search)) {
+            $query->where('name', 'like', "%{$search}%");
+>>>>>>> 8464e592 (Initial commit)
         }
 
         $totalFiltered = $query->count();
@@ -44,6 +51,7 @@ class PermissionController extends Controller
             $orderColumn = $columns[$orderColumnIndex] ?? 'created_at';
             $orderDir = $request->get('order')[0]['dir'] ?? 'desc';
 
+<<<<<<< HEAD
             // Force descending order for 'id' and 'created_at' columns to show latest first
             if (in_array($orderColumn, ['id', 'created_at'])) {
                 $orderDir = 'desc';
@@ -52,6 +60,10 @@ class PermissionController extends Controller
             $query->orderBy($orderColumn, $orderDir);
         } else {
             // Default order: newest first
+=======
+            $query->orderBy($orderColumn, $orderDir);
+        } else {
+>>>>>>> 8464e592 (Initial commit)
             $query->orderBy('created_at', 'desc');
         }
 
@@ -59,10 +71,18 @@ class PermissionController extends Controller
 
         $data = [];
         foreach ($permissions as $index => $permission) {
+<<<<<<< HEAD
             $row = [];
             $row['DT_RowIndex'] = $start + $index + 1;
             $row['name'] = e($permission->name);
             $row['module'] = e($permission->module->name ?? 'N/A');
+=======
+            $module = Module::find($permission->module_id); // <-- Use direct lookup
+            $row = [];
+            $row['DT_RowIndex'] = $start + $index + 1;
+            $row['name'] = e($permission->name);
+            $row['module'] = e($module->name ?? 'N/A'); // <-- Avoid undefined relationship
+>>>>>>> 8464e592 (Initial commit)
 
             $row['action'] = '
         <div class="btn-group">
@@ -106,7 +126,10 @@ class PermissionController extends Controller
         ]);
     }
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 8464e592 (Initial commit)
     public function store(Request $request)
     {
         $request->validate([

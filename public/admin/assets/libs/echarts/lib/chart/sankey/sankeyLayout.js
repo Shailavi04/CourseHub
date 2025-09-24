@@ -59,7 +59,11 @@ export default function sankeyLayout(ecModel, api) {
     var filteredNodes = zrUtil.filter(nodes, function (node) {
       return node.getLayout().value === 0;
     });
+<<<<<<< HEAD
     var iterations = filteredNodes.length !== 0 ? 0 : seriesModel.get('layoutIterations');
+=======
+    var iterations = filteredNodes.length !== 0 ? 0 : seriesModel.get('frontend.layoutIterations');
+>>>>>>> 8464e592 (Initial commit)
     var orient = seriesModel.get('orient');
     var nodeAlign = seriesModel.get('nodeAlign');
     layoutSankey(nodes, edges, nodeWidth, nodeGap, width, height, iterations, orient, nodeAlign);

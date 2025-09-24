@@ -12,6 +12,10 @@ use App\Http\Controllers\Admin\ClassesController;
 use App\Http\Controllers\Admin\ClassroomController;
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\EnrollmentController;
+<<<<<<< HEAD
+=======
+use App\Http\Controllers\Admin\LectureController;
+>>>>>>> 8464e592 (Initial commit)
 use App\Http\Controllers\Admin\ExamController;
 use App\Http\Controllers\Admin\InstructorController as AdminInstructorController;
 use App\Http\Controllers\Admin\ModuleController;
@@ -29,6 +33,10 @@ use App\Http\Controllers\Admin\SubscriptionController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\UserControlller;
 use App\Http\Controllers\AssignmentSubmissionController;
+<<<<<<< HEAD
+=======
+use App\Http\Controllers\DreamController;
+>>>>>>> 8464e592 (Initial commit)
 use App\Http\Controllers\FrontendController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\WebsiteController\AboutusController;
@@ -43,8 +51,19 @@ use App\Http\Controllers\WebsiteController\ProfessionalController;
 use App\Http\Controllers\WebsiteController\TestimonialController;
 use App\Http\Controllers\WebsiteController\VisionController;
 use App\Http\Controllers\WebsiteController\WhyChooseUsController;
+<<<<<<< HEAD
 use App\Models\Transactions;
 use Illuminate\Support\Facades\Route;
+=======
+use App\Http\Controllers\RazorpayPaymentController;
+use App\Http\Controllers\WishlistController;
+use App\Models\Transactions;
+use App\Models\Course;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
+
+>>>>>>> 8464e592 (Initial commit)
 
 /*
 |--------------------------------------------------------------------------
@@ -57,7 +76,11 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+<<<<<<< HEAD
 Route::get('/', function () {
+=======
+Route::get('/login', function () {
+>>>>>>> 8464e592 (Initial commit)
     return view('auth.login');
 });
 
@@ -302,6 +325,20 @@ Route::middleware(['auth', 'admin'])->group(function () {
         Route::post('destroy/{id}', [BatchController::class, 'destroy'])->name('destroy');
         Route::get('data', [BatchController::class, 'data'])->name('data');
     });
+<<<<<<< HEAD
+=======
+
+    Route::prefix('lectures')->name('lectures.')->group(function () {
+        Route::get('/', [LectureController::class, 'index'])->name('index');
+        Route::get('/data', [LectureController::class, 'data'])->name('data'); // for DataTables
+        Route::get('/create', [LectureController::class, 'create'])->name('create');
+        Route::post('/store', [LectureController::class, 'store'])->name('store');
+        Route::get('/{lecture}/edit', [LectureController::class, 'edit'])->name('edit');
+        Route::put('/{lecture}', [LectureController::class, 'update'])->name('update');
+        Route::delete('/{lecture}', [LectureController::class, 'destroy'])->name('destroy');
+    });
+
+>>>>>>> 8464e592 (Initial commit)
     Route::prefix('attendance')->name('attendance.')->group(function () {
         Route::get('/', [AttendanceController::class, 'index'])->name('index');
         Route::get('/create', [AttendanceController::class, 'create'])->name('create');
@@ -443,3 +480,230 @@ Route::middleware(['auth', 'admin'])->group(function () {
 });
 
 require __DIR__ . '/auth.php';
+<<<<<<< HEAD
+=======
+
+
+
+
+Route::get('/admin/dashboard', function () {
+    return view('admin_layout.dashboard');
+})->middleware('auth')->name('admin.dashboard');
+
+Route::get('/', [DreamController::class, 'index'])->name('frontend.layout.index');
+Route::get('/load-data', [DreamController::class, 'loadData'])->name('load-courses');
+
+
+
+
+Route::get('show', function () {
+    return view('frontend.web_layout.master');
+});
+
+Route::get('/courses', [DreamController::class, 'course'])->name('frontend.layout.course_grid');
+Route::get('/course/view/{id}', [DreamController::class, 'viewCourse'])->name('course.view');
+Route::get('/course-details', [DreamController::class, 'viewCourse'])->name('frontend.layout.view_course');
+
+Route::get('/contact-us', [DreamController::class, 'contactus'])->name('frontend.layout.contactUs');
+
+Route::get('/about-us', [DreamController::class, 'aboutus'])->name('frontend.layout.aboutUs');
+
+
+Route::get('/success-story', [DreamController::class, 'success'])->name('frontend.layout.success_story');
+
+
+Route::get('/student-login', [DreamController::class, 'login'])->name('frontend.layout.login');
+
+Route::post('/student-login', [DreamController::class, 'loginUser'])->name('login.user');
+
+
+Route::get('/student-register', [DreamController::class, 'register'])->name('frontend.layout.register');
+
+Route::post('/student-register', [DreamController::class, 'storeUser'])->name('register.user');
+
+Route::get('/cart', [DreamController::class, 'cart'])->name('frontend.layout.cart');
+
+Route::get('/studentProfile', [DreamController::class, 'studentProfile'])
+    ->name('frontend.dashboards.studentProfile');
+
+Route::post('/studentProfile', [DreamController::class, 'updateProfile'])
+    ->name('student.profile.update');
+
+
+Route::post('/send-message', [DreamController::class, 'storeSendMessage'])->name('send.message');
+
+Route::get('/studentDashboard', [DreamController::class, 'studentDashboard'])->name('frontend.dashboards.studentDashboard');
+
+Route::get('/student/enrolled-courses', [DreamController::class, 'enrolledCourses'])
+    ->name('student.enrolled-courses');
+
+Route::get('/studentCourses', [DreamController::class, 'studentCourses'])->name('frontend.dashboards.studentCourses');
+
+Route::get('/get-student-courses', [DreamController::class, 'getStudentCourses'])->name('get.student.courses');
+
+
+Route::get('/studentCertificates', [DreamController::class, 'studentCertificates'])->name('frontend.dashboards.studentCertificates');
+
+Route::get('/studentOrder', [DreamController::class, 'studentOrder'])->name('frontend.dashboards.studentOrder');
+
+Route::get('/studentReviews', [DreamController::class, 'studentReviews'])->name('frontend.dashboards.studentReviews');
+Route::get('/studentQuiz', [DreamController::class, 'studentQuiz'])
+    ->name('frontend.dashboards.studentQuiz');
+
+Route::get('/studentReferrals', [DreamController::class, 'studentReferrals'])->name('frontend.dashboards.studentReferrals');
+
+Route::get('/studentMessages', [DreamController::class, 'studentMessages'])->name('frontend.dashboards.studentMessages');
+
+Route::get('/studentTickets', [DreamController::class, 'studentTickets'])->name('frontend.dashboards.studentTickets');
+
+Route::get('/studentEnrollment', [DreamController::class, 'studentEnrollment'])->name('frontend.dashboards.studentEnrollment');
+
+Route::get('/api/courses', function (Request $request) {
+    $centerId = $request->center_id;
+
+    if (!$centerId) {
+        return response()->json([]);
+    }
+
+    // Fetch course IDs from pivot table
+    $courseIds = DB::table('center_course')
+        ->where('center_id', $centerId)
+        ->pluck('course_id');
+
+    // Fetch course details
+    $courses = Course::whereIn('id', $courseIds)->get();
+
+    return response()->json($courses);
+});
+
+Route::post('/payments/ajax-create-order', [RazorpayPaymentController::class, 'createOrder'])
+    ->name('payments.ajaxCreateOrder');
+
+Route::post('/payments/ajax-verify', [RazorpayPaymentController::class, 'verify'])
+    ->name('payments.ajaxVerify');
+
+Route::post('/enrollment/store', [DreamController::class, 'enrollment_store'])->name('enrollment.store');
+
+Route::get('/quizResults/{id}', [DreamController::class, 'quizResults'])->name('frontend.dashboards.quizResults');
+
+
+Route::post('/student/submit-quiz', [DreamController::class, 'submitQuiz'])
+    ->name('frontend.dashboards.submitQuiz');
+
+Route::get('/payments/receipt/{payment_id}', [DreamController::class, 'downloadReceipt'])
+    ->name('payments.receipt');
+
+
+Route::get('/', [DreamController::class, 'index'])->name('frontend.layout.index');
+Route::get('/load-data', [DreamController::class, 'loadData'])->name('load-courses');
+
+
+
+
+Route::get('show', function () {
+    return view('frontend.web_layout.master');
+});
+
+Route::get('/courses', [DreamController::class, 'course'])->name('frontend.layout.course_grid');
+Route::get('/course/view/{id}', [DreamController::class, 'viewCourse'])->name('course.view');
+Route::get('/course-details', [DreamController::class, 'viewCourse'])->name('frontend.layout.view_course');
+
+Route::get('/contact-us', [DreamController::class, 'contactus'])->name('frontend.layout.contactUs');
+
+Route::get('/about-us', [DreamController::class, 'aboutus'])->name('frontend.layout.aboutUs');
+
+
+Route::get('/success-story', [DreamController::class, 'success'])->name('frontend.layout.success_story');
+
+
+Route::get('/student-login', [DreamController::class, 'login'])->name('frontend.layout.login');
+
+Route::post('/student-login', [DreamController::class, 'loginUser'])->name('login.user');
+
+
+Route::get('/student-register', [DreamController::class, 'register'])->name('frontend.layout.register');
+
+Route::post('/student-register', [DreamController::class, 'storeUser'])->name('register.user');
+
+Route::get('/cart', [DreamController::class, 'cart'])->name('frontend.layout.cart');
+
+Route::get('/studentProfile', [DreamController::class, 'studentProfile'])
+    ->name('frontend.dashboards.studentProfile');
+
+Route::post('/studentProfile', [DreamController::class, 'updateProfile'])
+    ->name('student.profile.update');
+
+
+Route::post('/send-message', [DreamController::class, 'storeSendMessage'])->name('send.message');
+
+Route::get('/studentDashboard', [DreamController::class, 'studentDashboard'])->name('frontend.dashboards.studentDashboard');
+
+Route::get('/student/enrolled-courses', [DreamController::class, 'enrolledCourses'])
+    ->name('student.enrolled-courses');
+
+Route::get('/studentCourses', [DreamController::class, 'studentCourses'])->name('frontend.dashboards.studentCourses');
+
+Route::get('/get-student-courses', [DreamController::class, 'getStudentCourses'])->name('get.student.courses');
+
+
+Route::get('/studentCertificates', [DreamController::class, 'studentCertificates'])->name('frontend.dashboards.studentCertificates');
+
+Route::get('/studentWishlist', [DreamController::class, 'studentWishlist'])->name('frontend.dashboards.studentWishlist');
+
+Route::get('/studentOrder', [DreamController::class, 'studentOrder'])->name('frontend.dashboards.studentOrder');
+
+Route::get('/studentReviews', [DreamController::class, 'studentReviews'])->name('frontend.dashboards.studentReviews');
+Route::get('/studentQuiz', [DreamController::class, 'studentQuiz'])
+    ->name('frontend.dashboards.studentQuiz');
+
+Route::get('/studentReferrals', [DreamController::class, 'studentReferrals'])->name('frontend.dashboards.studentReferrals');
+
+Route::get('/studentMessages', [DreamController::class, 'studentMessages'])->name('frontend.dashboards.studentMessages');
+
+Route::get('/studentTickets', [DreamController::class, 'studentTickets'])->name('frontend.dashboards.studentTickets');
+
+Route::get('/studentEnrollment', [DreamController::class, 'studentEnrollment'])->name('frontend.dashboards.studentEnrollment');
+
+Route::get('/api/courses', function (Request $request) {
+    $centerId = $request->center_id;
+
+    if (!$centerId) {
+        return response()->json([]);
+    }
+
+    // Fetch course IDs from pivot table
+    $courseIds = DB::table('center_course')
+        ->where('center_id', $centerId)
+        ->pluck('course_id');
+
+    // Fetch course details
+    $courses = Course::whereIn('id', $courseIds)->get();
+
+    return response()->json($courses);
+});
+
+Route::post('/payments/ajax-create-order', [RazorpayPaymentController::class, 'createOrder'])
+    ->name('payments.ajaxCreateOrder');
+
+Route::post('/payments/ajax-verify', [RazorpayPaymentController::class, 'verify'])
+    ->name('payments.ajaxVerify');
+
+Route::post('/enrollment/store', [DreamController::class, 'enrollment_store'])->name('enrollment.store');
+
+Route::get('/quizResults/{id}', [DreamController::class, 'quizResults'])->name('frontend.dashboards.quizResults');
+
+
+Route::post('/student/submit-quiz', [DreamController::class, 'submitQuiz'])
+    ->name('frontend.dashboards.submitQuiz');
+
+Route::get('/payments/receipt/{payment_id}', [DreamController::class, 'downloadReceipt'])
+    ->name('payments.receipt');
+
+Route::get('/studentWishlist', [WishlistController::class, 'studentWishlist'])->name('frontend.dashboards.studentWishlist');
+Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
+Route::post('/wishlist/toggle', [WishlistController::class, 'toggle'])->name('wishlist.toggle');
+
+Route::get('/view-certificate/{id}', [DreamController::class, 'viewCertificate'])->name('viewCertificate');
+
+Route::get('/student/orders/ajax', [DreamController::class, 'studentOrderAjax'])->name('student.orders.ajax');
+>>>>>>> 8464e592 (Initial commit)

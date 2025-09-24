@@ -12,10 +12,17 @@
 
     <!-- Filters Section -->
 
+<<<<<<< HEAD
     <div class="container">
 
         <!-- Page Header -->
         <div class="my-4 page-header-breadcrumb d-flex align-items-center justify-content-between flex-wrap gap-2">
+=======
+    <div class="container-fluid">
+
+        <!-- Page Header -->
+        <div class="my-6 page-header-breadcrumb d-flex align-items-center justify-content-between flex-wrap gap-2">
+>>>>>>> 8464e592 (Initial commit)
             <div>
                 <h1 class="page-title fw-medium fs-18 mb-2">Student Enrolled List</h1>
                 <div class="">
@@ -646,4 +653,8 @@
             }
         });
     </script>
+<<<<<<< HEAD
 @endpush
+=======
+@endpush
+>>>>>>> 8464e592 (Initial commit)
