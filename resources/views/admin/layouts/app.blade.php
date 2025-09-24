@@ -30,10 +30,6 @@
     @include('admin.layouts.css_links')
 
     <!-- jQuery first -->
-
-
-
-
 </head>
 
 <body>

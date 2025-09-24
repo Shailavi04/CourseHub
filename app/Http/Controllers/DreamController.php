@@ -493,10 +493,6 @@ class DreamController extends Controller
 
         return view('frontend.dashboards.studentCertificates', compact('user', 'student', 'certificates'));
     }
-
-
-
-
     public function studentReviews()
     {
         $user = Auth::user();

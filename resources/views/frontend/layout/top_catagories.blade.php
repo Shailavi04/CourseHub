@@ -26,7 +26,7 @@
 								<img class="img-fluid" src="{{ asset('/frontend/uploads/category/' . $category->photo)}}" alt="Angular Development">
 							</div>
 							<div class="category-info">
-								<h3><a href="course-category.html"> {{ $category->name }}</a></h3>
+								<h3><a href="{{ route('frontend.layout.course_grid') }}"> {{ $category->name }}</a></h3>
 							</div>
 
 						</div>

@@ -180,7 +180,14 @@
             </p>
             <div class="d-flex align-items-center justify-content-between">
                 <h5 class="text-secondary mb-0">Enrolled</h5>
-                <a href="/course/view/${course.id}" class="btn btn-dark btn-sm">View Schedule</a>
+<a href="javascript:void(0);" 
+   class="btn btn-dark btn-sm view-schedule" 
+   data-course-id="${course.id}">
+   View Schedule
+</a>
+
+<!-- Hidden lectures div -->
+<div class="lectures-list mt-3" id="lectures-${course.id}" style="display:none;"></div>
             </div>
         </div>
     </div>
